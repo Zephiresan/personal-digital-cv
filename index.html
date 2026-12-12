@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal Digital CV — DAFFA FAIZ SAVERO, Mahasiswa Teknik Telekomunikasi. Portofolio modern, minimalis, dan responsif."
+    />
+    <meta name="author" content="DAFFA FAIZ SAVERO" />
+    <meta name="theme-color" content="#FFFFFF" />
+
+    <!-- Open Graph / Social SEO -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PORTFOLIO. — DAFFA FAIZ SAVERO" />
+    <meta
+      property="og:description"
+      content="Personal Digital CV: profil, pendidikan, keahlian, pengalaman, proyek, sertifikat, dan kontak."
+    />
+
+    <title>PORTFOLIO. — DAFFA FAIZ SAVERO</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <!-- Skip Link for Keyboard Accessibility -->
+    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+    <!-- 1. Minimalist Preloader -->
+    <div
+      id="preloader"
+      class="preloader"
+      role="status"
+      aria-live="polite"
+      aria-label="Memuat halaman portfolio"
+    >
+      <div class="preloader-inner">
+        <div class="preloader-brand">PORTFOLIO<span>.</span></div>
+        <div class="preloader-bar" aria-hidden="true">
+          <span class="preloader-bar-fill"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Pill Navbar -->
+    <header class="navbar-wrapper">
+      <nav class="navbar-pill" aria-label="Navigasi Utama">
+        <a
+          href="#profile"
+          class="nav-logo"
+          aria-label="PORTFOLIO. Kembali ke atas"
+        >
+          PORTFOLIO<span class="accent-dot">.</span>
+        </a>
+
+        <div class="nav-actions">
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Aktifkan mode gelap"
+            aria-pressed="false"
+            title="Ubah tema Light / Dark"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              ></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            id="menu-toggle"
+            class="icon-btn menu-btn"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="nav-dropdown"
+          >
+            <span class="hamburger" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Clean Dropdown Navigation -->
+        <div id="nav-dropdown" class="nav-dropdown" role="menu" hidden>
+          <a href="#profile" class="dropdown-link" role="menuitem"
+            ><span class="nav-num">01</span> Profile</a
+          >
+          <a href="#about" class="dropdown-link" role="menuitem"
+            ><span class="nav-num">02</span> About Me</a
+          >
+          <a href="#education" class="dropdown-link" role="menuitem"
+            ><span class="nav-num">03</span> Education</a
+          >
+          <a href="#skills" class="dropdown-link" role="menuitem"
+            ><span class="nav-num">04</span> Skills</a
+          >
+          <a href="#experience" class="dropdown-link" role="menuitem"
+            ><span class="nav-num">05</span> Experience</a
+          >
+          <a href="#projects" class="dropdown-link" role="menuitem"
+            ><span class="nav-num">06</span> Projects</a
+          >
+          <a href="#certificates" class="dropdown-link" role="menuitem"
+            ><span class="nav-num">07</span> Certificates</a
+          >
+          <a href="#contact" class="dropdown-link" role="menuitem"
+            ><span class="nav-num">08</span> Contact</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- SECTION 1: PROFILE (HERO) -->
+      <section
+        id="profile"
+        class="section hero-section"
+        aria-labelledby="hero-name"
+      >
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <span class="section-eyebrow reveal-blur"
+                >01 / PERSONAL DIGITAL CV</span
+              >
+              <h1 id="hero-name" class="hero-title reveal-blur">
+                DAFFA FAIZ SAVERO
+              </h1>
+              <p class="hero-role reveal-blur">TELECOMUNICATION ENGINEER</p>
+              <p class="hero-summary reveal-blur">
+                Telecomunications Engineering student who builds web interfaces,
+                design for FTTH, and IOT.
+              </p>
+
+              <div class="hero-actions reveal-blur">
+                <a href="#projects" class="btn btn-primary hover-lift">
+                  Project
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+                <a href="#contact" class="btn btn-secondary hover-lift">
+                  Contact Me
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-media reveal-blur">
+              <div class="profile-frame hover-lift">
+                <img
+                  id="profile-photo"
+                  src="assets/images/profile.jpg"
+                  alt="Foto profil Daffa Faiz Savero"
+                  class="profile-photo"
+                  width="360"
+                  height="420"
+                />
+                <!-- Fallback otomatis jika assets/images/profile.jpg belum tersedia -->
+                <div
+                  id="profile-fallback"
+                  class="profile-fallback"
+                  aria-hidden="true"
+                  hidden
+                >
+                  <svg
+                    viewBox="0 0 160 160"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="80"
+                      cy="58"
+                      r="28"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    />
+                    <path
+                      d="M30 136C34 109 53 96 80 96C107 96 126 109 130 136"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span class="fallback-label"></span>
+                  <span class="fallback-hint"
+                    >Simpan foto di <code>assets/images/profile.jpg</code></span
+                  >
+                </div>
+                <div class="profile-badge pill-tag hover-lift">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  STUDENT ENGINEER
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ABOUT ME -->
+      <section id="about" class="section" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="section-header reveal-blur">
+            <span class="section-eyebrow">02 / ABOUT ME</span>
+            <h2 id="about-heading" class="section-title">Tentang Saya</h2>
+            <p class="section-subtitle">
+              Saya adalah mahasiswa Teknik Telekomunikasi Politeknik Negeri
+              Semarang yang memiliki ketelitian tinggi, adaptif, dan terbiasa
+              menyelesaikan permasalahan teknis secara sistematis. Saya memiliki
+              minat mendalam pada pengelolaan infrastruktur jaringan,
+              operasional serta pemeliharaan jaringan Fiber Optic (FTTH), dan
+              administrasi sistem berbasis Linux. Ke depannya, saya memiliki
+              visi untuk berkarier sebagai Network Engineer profesional yang
+              berperan dalam menjaga stabilitas dan kualitas layanan
+              konektivitas.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <article class="card hover-lift reveal-blur">
+              <div class="card-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"
+                  ></path>
+                </svg>
+              </div>
+              <span class="card-kicker">MINAT</span>
+              <h3 class="card-title">Bidang Ketertarikan</h3>
+              <p class="card-text">
+                Saya memiliki minat mendalam pada IOT, web antarmuka, dan Fiber
+                Optic (FTTH)
+              </p>
+            </article>
+
+            <article class="card hover-lift reveal-blur">
+              <div class="card-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <span class="card-kicker">KARAKTER DIRI</span>
+              <h3 class="card-title">Etos &amp; Pendekatan Kerja</h3>
+              <p class="card-text">
+                Saya teliti terhadap detail, tertarik belajar hal baru,
+                terstruktur dalam, dan komunikatif.
+              </p>
+            </article>
+
+            <article class="card hover-lift reveal-blur">
+              <div class="card-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <span class="card-kicker">TUJUAN KARIER</span>
+              <h3 class="card-title">Fokus &amp; Target Jangka Panjang</h3>
+              <p class="card-text">
+                Tujuan saya kedepan dapat berkontribusi dalam tim engineering
+                untuk membangun produk digital yang berdampak luas.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: EDUCATION -->
+      <section
+        id="education"
+        class="section"
+        aria-labelledby="education-heading"
+      >
+        <div class="container">
+          <div class="section-header reveal-blur">
+            <span class="section-eyebrow">03 / EDUCATION</span>
+            <h2 id="education-heading" class="section-title">
+              Riwayat Pendidikan
+            </h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item reveal-blur">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card card hover-lift">
+                <span class="timeline-period">2023 — SEKARANG</span>
+                <h3 class="timeline-title">S. Tr Teknik Telekomunikasi</h3>
+                <p class="timeline-org">Politeknik Negeri Semarang</p>
+                <p class="card-text">
+                  Mata kuliah relevan: Network, web interfaces, dan IOT.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal-blur">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card card hover-lift">
+                <span class="timeline-period">2020 — 2023</span>
+                <h3 class="timeline-title">Jurusan MIPA (Matematika Ipa)</h3>
+                <p class="timeline-org">
+                  Sekolah Menengah Atas Negeri 7 Semarang
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: SKILLS -->
+      <section id="skills" class="section" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="section-header reveal-blur">
+            <span class="section-eyebrow">04 / SKILLS</span>
+            <h2 id="skills-heading" class="section-title">
+              Keahlian &amp; Kompetensi
+            </h2>
+          </div>
+
+          <!-- Technical / Hard Skills -->
+          <div class="skills-category reveal-blur">
+            <div class="skills-category-header">
+              <span class="pill-tag hover-lift">TECHNICAL / HARD SKILLS</span>
+            </div>
+            <div class="skills-grid">
+              <div class="skill-card card hover-lift reveal-blur">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+                    <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <h3 class="skill-name">Jaringan &amp; Routing</h3>
+                  <span class="skill-meta">Switching, FTTH, Konfigurasi Dasar</span>
+                </div>
+              </div>
+
+              <div class="skill-card card hover-lift reveal-blur">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                    <path
+                      d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <h3 class="skill-name">Internet of Things (IoT)</h3>
+                  <span class="skill-meta">Mikrokontroler &amp; Integrasi Sensor</span>
+                </div>
+              </div>
+
+              <div class="skill-card card hover-lift reveal-blur">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <h3 class="skill-name">C++ &amp; Python</h3>
+                  <span class="skill-meta">Arduino IDE, Dasar Pemrograman</span>
+                </div>
+              </div>
+
+              <div class="skill-card card hover-lift reveal-blur">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m18 16 4-4-4-4"></path>
+                    <path d="m6 8-4 4 4 4"></path>
+                    <path d="m14.5 4-5 16"></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <h3 class="skill-name">HTML &amp; JavaScript</h3>
+                  <span class="skill-meta">Dasar Pengembangan Web</span>
+                </div>
+              </div>
+
+              <div class="skill-card card hover-lift reveal-blur">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    ></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <h3 class="skill-name">Microsoft Office</h3>
+                  <span class="skill-meta">Word, Excel, PowerPoint</span>
+                </div>
+              </div>
+
+              <div class="skill-card card hover-lift reveal-blur">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <h3 class="skill-name">Adobe Photoshop</h3>
+                  <span class="skill-meta">Dasar Desain &amp; Editing Grafis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Skills -->
+          <div class="skills-category reveal-blur">
+            <div class="skills-category-header">
+              <span class="pill-tag hover-lift">SOFT SKILLS</span>
+            </div>
+            <div class="skills-grid">
+              <div class="skill-card card hover-lift reveal-blur">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.04Z"
+                    ></path>
+                    <path
+                      d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.04Z"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <h3 class="skill-name">Problem Solving</h3>
+                  <span class="skill-meta">Analisis Sistematis</span>
+                </div>
+              </div>
+
+              <div class="skill-card card hover-lift reveal-blur">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <h3 class="skill-name">Kerja Sama Tim</h3>
+                  <span class="skill-meta">Kolaborasi Lintas Peran</span>
+                </div>
+              </div>
+
+              <div class="skill-card card hover-lift reveal-blur">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <h3 class="skill-name">Komunikasi Efektif</h3>
+                  <span class="skill-meta">Presentasi &amp; Dokumentasi</span>
+                </div>
+              </div>
+
+              <div class="skill-card card hover-lift reveal-blur">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <h3 class="skill-name">Manajemen Waktu</h3>
+                  <span class="skill-meta">Prioritas &amp; Tenggat</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: EXPERIENCE -->
+      <section
+        id="experience"
+        class="section"
+        aria-labelledby="experience-heading"
+      >
+        <div class="container">
+          <div class="section-header reveal-blur">
+            <span class="section-eyebrow">05 / EXPERIENCE</span>
+            <h2 id="experience-heading" class="section-title">
+              Pengalaman &amp; Organisasi
+            </h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item reveal-blur">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card card hover-lift">
+                <span class="timeline-period">Maret 2026 — Agustus 2026</span>
+                <h3 class="timeline-title">Technical Support</h3>
+                <p class="timeline-org">Mega Artha Lintas Data Semarang</p>
+                <p class="card-text">
+                  Berkontribusi sebagai technical support dalam berjalannya
+                  pembangunan FTTH
+                </p>
+                <div class="tag-list">
+                  <span class="pill-tag hover-lift">FTTH</span>
+                  <span class="pill-tag hover-lift">ROUTING</span>
+                  <span class="pill-tag hover-lift">MANAGEMENT</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal-blur">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card card hover-lift">
+                <span class="timeline-period">Februari 2025 — Mei 2025</span>
+                <h3 class="timeline-title">Anggota Divisi Humas</h3>
+                <p class="timeline-org">LPM Dimensi</p>
+                <p class="card-text">
+                  sebagai penanggung jawab humas, serta memastikan bahwa
+                  Komunikasi antar divisi berjalan dengan baik dan tanpa adanya
+                  kendala
+                </p>
+                <div class="tag-list">
+                  <span class="pill-tag hover-lift">ORGANISASI</span>
+                  <span class="pill-tag hover-lift">HUMAS</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: PROJECTS -->
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-header reveal-blur">
+            <span class="section-eyebrow">06 / PROJECTS</span>
+            <h2 id="projects-heading" class="section-title">Proyek Pilihan</h2>
+            <p class="section-subtitle">
+              Dalam menjadi mahasiswa Politeknik Negeri Semarang, saya pernah
+              mengikuti beberapa proyek seperti :
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Project 01 (Text-Only Card) -->
+            <article class="project-card card hover-lift reveal-blur">
+              <h3 class="project-title">
+                PEMBUATAN PROTOTIPE PENGGUNAAN LISTRIK
+              </h3>
+              <p class="card-text">
+                Tujuan saya membuat prototipe tersebut dikarenakan penggunaan
+                tagihan listrik yang semakin besar tanpa diketahui, oleh karena
+                itu dibuatkannya alat yang dapat membaca dan mengukur penggunaan
+                listrik secara real-time
+              </p>
+              <div class="tag-list">
+                <span class="pill-tag hover-lift">HOSTING</span>
+                <span class="pill-tag hover-lift">C++</span>
+                <span class="pill-tag hover-lift">IOT</span>
+              </div>
+            </article>
+
+            <!-- Project 02 (Text-Only Card) -->
+            <article class="project-card card hover-lift reveal-blur">
+              <h3 class="project-title">PEMINDAHAN SERVER FTTH</h3>
+              <p class="card-text">
+                Pada saat keberlangsungan magang, saya sempat mengikuti proyek
+                untuk memindahkan server FTTH. Dilakukan pemindahan tersebut
+                dikarenakan pemilik Megadata Cabang Kandemang telah pindah
+                rumah, yang berawal server berada dirumah lama pemilik.
+              </p>
+              <div class="tag-list">
+                <span class="pill-tag hover-lift">FTTH</span>
+                <span class="pill-tag hover-lift">FIBER OPTIC</span>
+                <span class="pill-tag hover-lift">SERVER</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: CERTIFICATES -->
+      <section
+        id="certificates"
+        class="section"
+        aria-labelledby="certificates-heading"
+      >
+        <div class="container">
+          <div class="section-header reveal-blur">
+            <span class="section-eyebrow">07 / CERTIFICATES</span>
+            <h2 id="certificates-heading" class="section-title">
+              Sertifikat &amp; Pelatihan
+            </h2>
+            <p class="section-subtitle">
+              Sertifikat yang saya dapatkan selama menjadi mahasiswa :
+            </p>
+          </div>
+
+          <div class="cert-grid">
+            <!-- Certificate 01 -->
+            <article class="cert-card card hover-lift reveal-blur">
+              <div class="cert-preview">
+                <img
+                  src="assets/images/cert-1.jpg"
+                  alt="Foto sertifikat 01 Linux Unhatched"
+                  class="cert-photo"
+                  loading="lazy"
+                  width="640"
+                  height="400"
+                />
+                <div class="cert-fallback" aria-hidden="true" hidden>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="8" r="5"></circle>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                  </svg>
+                  <span class="fallback-label"></span>
+                  <span class="fallback-hint"
+                    >Simpan foto di <code>assets/images/cert-1.jpg</code></span
+                  >
+                </div>
+                <span class="cert-number">01</span>
+              </div>
+              <div class="cert-body">
+                <h3 class="cert-title">Linux Unhatched</h3>
+                <p class="cert-issuer">Cisco</p>
+                <p class="card-text">
+                  A quick introduction to the popular operating system, Linux.
+                </p>
+                <div class="tag-list">
+                  <span class="pill-tag hover-lift">Dec 2024</span>
+                  <span class="pill-tag hover-lift">LINUX</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn-details hover-lift"
+                  data-cert-id="01"
+                  aria-label="Lihat detail sertifikat 01"
+                >
+                  VIEW DETAILS
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Certificate 02 -->
+            <article class="cert-card card hover-lift reveal-blur">
+              <div class="cert-preview">
+                <img
+                  src="assets/images/cert-2.jpg"
+                  alt="Foto sertifikat 02 CCNA: Switching, Routing, and Wireless Essentials"
+                  class="cert-photo"
+                  loading="lazy"
+                  width="640"
+                  height="400"
+                />
+                <div class="cert-fallback" aria-hidden="true" hidden>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="8" r="5"></circle>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                  </svg>
+                  <span class="fallback-label"></span>
+                  <span class="fallback-hint"
+                    >Simpan foto di <code>assets/images/cert-2.jpg</code></span
+                  >
+                </div>
+                <span class="cert-number">02</span>
+              </div>
+              <div class="cert-body">
+                <h3 class="cert-title">
+                  CCNA: Switching, Routing, and Wireless Essentials
+                </h3>
+                <p class="cert-issuer">Cisco</p>
+                <p class="card-text">
+                  The second in a three-course series to build your networking
+                  skills and get ready for CCNA certification and
+                  associate-level jobs.
+                </p>
+                <div class="tag-list">
+                  <span class="pill-tag hover-lift">June 2025</span>
+                  <span class="pill-tag hover-lift">NETWORK</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn-details hover-lift"
+                  data-cert-id="02"
+                  aria-label="Lihat detail sertifikat 02"
+                >
+                  VIEW DETAILS
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Certificate 03 -->
+            <article class="cert-card card hover-lift reveal-blur">
+              <div class="cert-preview">
+                <img
+                  src="assets/images/cert-3.jpg"
+                  alt="Foto sertifikat 03 CCNA: Enterprise Networking, Security, and Automation"
+                  class="cert-photo"
+                  loading="lazy"
+                  width="640"
+                  height="400"
+                />
+                <div class="cert-fallback" aria-hidden="true" hidden>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="8" r="5"></circle>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                  </svg>
+                  <span class="fallback-label"></span>
+                  <span class="fallback-hint"
+                    >Simpan foto di <code>assets/images/cert-3.jpg</code></span
+                  >
+                </div>
+                <span class="cert-number">03</span>
+              </div>
+              <div class="cert-body">
+                <h3 class="cert-title">
+                  CCNA: Enterprise Networking, Security, and Automation
+                </h3>
+                <p class="cert-issuer">Cisco</p>
+                <p class="card-text">
+                  The third in a three-course series to build your networking
+                  skills and get ready for CCNA certification and
+                  associate-level jobs.
+                </p>
+                <div class="tag-list">
+                  <span class="pill-tag hover-lift">FEB 2026</span>
+                  <span class="pill-tag hover-lift">NETWORK</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn-details hover-lift"
+                  data-cert-id="03"
+                  aria-label="Lihat detail sertifikat 03"
+                >
+                  VIEW DETAILS
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: CONTACT (HANYA 3 INFORMASI WAJIB) -->
+      <section id="contact" class="section" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="section-header reveal-blur">
+            <span class="section-eyebrow">08 / CONTACT</span>
+            <h2 id="contact-heading" class="section-title">Kontak</h2>
+            <p class="section-subtitle">
+              Informasi kontak resmi yang dapat dihubungi secara langsung.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- 1. Kota Domisili -->
+            <div class="contact-card card hover-lift reveal-blur">
+              <div class="contact-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <span class="contact-label">KOTA DOMISILI</span>
+              <p class="contact-value">Kota Semarang, Indonesia</p>
+            </div>
+
+            <!-- 2. Email (dapat diklik langsung & disalin) -->
+            <div class="contact-card card hover-lift reveal-blur">
+              <div class="contact-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <span class="contact-label">EMAIL</span>
+              <a
+                id="contact-email-link"
+                href="mailto:daffafaizsavero10@gmail.com"
+                class="contact-value contact-link"
+              >
+                daffafaizsavero10@gmail.com
+              </a>
+              <button
+                id="copy-email-btn"
+                type="button"
+                class="copy-btn pill-tag hover-lift"
+                data-email="daffafaizsavero10@gmail.com"
+                aria-label="Salin alamat email"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  ></path>
+                </svg>
+                <span id="copy-email-text">SALIN EMAIL</span>
+              </button>
+            </div>
+
+            <!-- 3. GitHub (tautan interaktif target="_blank") -->
+            <a
+              href="https://github.com/Zephiresan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card contact-card-link card hover-lift reveal-blur"
+              aria-label="Buka profil GitHub Daffa Faiz Savero di tab baru"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                  ></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </div>
+              <span class="contact-label">GITHUB</span>
+              <span class="contact-value contact-link"> Zephiresan </span>
+              <span class="pill-tag contact-action-pill">
+                BUKA PROFIL
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          &copy; <span id="current-year">2026</span> DAFFA FAIZ SAVERO. Personal
+          Digital CV.
+        </p>
+        <a href="#profile" class="footer-top pill-tag hover-lift"
+          >KEMBALI KE ATAS &uarr;</a
+        >
+      </div>
+    </footer>
+
+    <!-- Shared Detail Popup / Modal (Certificates full image & Projects text-only) -->
+    <div
+      id="project-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-dialog" role="document">
+        <button
+          id="modal-close"
+          type="button"
+          class="modal-close icon-btn"
+          aria-label="Tutup detail"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div
+          id="modal-preview"
+          class="modal-preview modal-preview--cert"
+          hidden
+        >
+          <img id="modal-image" src="" alt="" />
+          <div
+            id="modal-fallback"
+            class="cert-fallback modal-cert-fallback"
+            aria-hidden="true"
+            hidden
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="8" r="5"></circle>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+            <span class="fallback-label"></span>
+            <span id="modal-fallback-hint" class="fallback-hint"></span>
+          </div>
+          <span id="modal-number" class="cert-number">01</span>
+        </div>
+
+        <div class="modal-content">
+          <div class="modal-meta">
+            <span id="modal-category" class="pill-tag">SERTIFIKAT</span>
+            <span id="modal-year" class="modal-year">2026</span>
+          </div>
+
+          <h3 id="modal-title" class="modal-title">Detail Sertifikat</h3>
+          <p id="modal-role" class="modal-role"></p>
+          <p id="modal-description" class="card-text"></p>
+
+          <div class="modal-section">
+            <h4 id="modal-highlights-heading" class="modal-subheading">
+              POIN UTAMA &amp; KOMPETENSI
+            </h4>
+            <ul id="modal-highlights" class="modal-highlights"></ul>
+          </div>
+
+          <div class="modal-section">
+            <h4 class="modal-subheading">TEKNOLOGI &amp; KEAHLIAN</h4>
+            <div id="modal-tags" class="tag-list"></div>
+          </div>
+
+          <div id="modal-links" class="modal-actions"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/main.js" defer></script>
+  </body>
+</html>
