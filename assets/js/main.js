@@ -825,39 +825,34 @@
       sendBtn.disabled = true;
       sendBtnText.textContent = "Mengirim pesan...";
 
+      const accessKeyInput = form.querySelector('input[name="access_key"]');
       const payload = {
+        access_key: accessKeyInput
+          ? accessKeyInput.value
+          : "9fb0bad1-7b75-4559-b824-8aba4469f7e8",
+        from_name: "Personal Digital CV",
         name: nameInput ? nameInput.value.trim() : "",
         email: fromInput ? fromInput.value.trim() : "",
-        _subject: subjectInput ? subjectInput.value.trim() : "",
+        subject: subjectInput ? subjectInput.value.trim() : "",
         message: messageInput ? messageInput.value.trim() : "",
-        _captcha: "false",
-        _template: "table",
       };
 
       try {
-        const response = await fetch(
-          "https://formsubmit.co/ajax/daffafaizsavero10@gmail.com",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            body: JSON.stringify(payload),
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
           },
-        );
+          body: JSON.stringify(payload),
+        });
 
         const result = await response.json().catch(() => ({}));
 
-        if (
-          !response.ok ||
-          result.success === "false" ||
-          result.success === false
-        ) {
+        if (!response.ok || !result.success) {
           throw new Error(
-            result && result.message
-              ? result.message
-              : "Gagal mengirim pesan. Silakan coba lagi.",
+            (result && result.message) ||
+              "Gagal mengirim pesan. Silakan coba lagi.",
           );
         }
 
@@ -876,7 +871,7 @@
           error.message &&
           error.message !== "Failed to fetch"
             ? error.message
-            : "Gagal mengirim pesan. Periksa koneksi internet Anda dan silakan coba lagi.";
+            : "Gagal mengirim pesan. Silakan coba lagi.";
         setStatus("error", errorMessage, true);
       } finally {
         sendBtn.disabled = false;
