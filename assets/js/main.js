@@ -103,6 +103,7 @@
      ------------------------------------------------------------------------ */
   function createSmoothScroller(defaultOffset = 104, defaultDuration = 980) {
     let rafId = null;
+    const passiveListenerOptions = { passive: true };
 
     const easeInOutCubic = (t) =>
       t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -112,8 +113,9 @@
         cancelAnimationFrame(rafId);
         rafId = null;
       }
-      window.removeEventListener("wheel", cancel);
-      window.removeEventListener("touchstart", cancel);
+      window.removeEventListener("wheel", cancel, passiveListenerOptions);
+      window.removeEventListener("touchstart", cancel, passiveListenerOptions);
+      window.removeEventListener("touchmove", cancel, passiveListenerOptions);
       window.removeEventListener("keydown", onUserKeyScroll);
     };
 
@@ -147,20 +149,24 @@
       const targetY = Math.min(Math.max(0, rawTargetY), maxScrollY);
       const distance = targetY - startY;
 
-      if (Math.abs(distance) < 1) {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (prefersReducedMotion || Math.abs(distance) < 1 || duration <= 0) {
         window.scrollTo(0, targetY);
         return;
       }
 
-      window.addEventListener("wheel", cancel, { passive: true });
-      window.addEventListener("touchstart", cancel, { passive: true });
+      window.addEventListener("wheel", cancel, passiveListenerOptions);
+      window.addEventListener("touchstart", cancel, passiveListenerOptions);
+      window.addEventListener("touchmove", cancel, passiveListenerOptions);
       window.addEventListener("keydown", onUserKeyScroll);
 
-      let startTime = null;
+      const startTime = performance.now();
 
-      const step = (timestamp) => {
-        if (startTime === null) startTime = timestamp;
-        const elapsed = timestamp - startTime;
+      const step = () => {
+        const elapsed = performance.now() - startTime;
         const progress = Math.min(elapsed / duration, 1);
         const easedProgress = easeInOutCubic(progress);
 
@@ -263,28 +269,48 @@
       }
     });
 
-    // Sorot bagian aktif saat halaman di-scroll
+    // Sorot bagian aktif & perbarui status navbar saat halaman di-scroll (rAF throttled)
     const sections = Array.from(document.querySelectorAll("main section[id]"));
-    if ("IntersectionObserver" in window && sections.length > 0) {
-      const activeObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const id = entry.target.getAttribute("id");
-            navLinks.forEach((link) => {
-              const isMatch = link.getAttribute("href") === `#${id}`;
-              link.classList.toggle("is-active", isMatch);
-            });
-          });
-        },
-        {
-          rootMargin: "-35% 0px -55% 0px",
-          threshold: 0,
-        },
-      );
+    let ticking = false;
 
-      sections.forEach((section) => activeObserver.observe(section));
-    }
+    const updateScrollState = () => {
+      ticking = false;
+
+      // Batch semua pembacaan DOM terlebih dahulu untuk mencegah layout thrashing
+      const scrollY = window.scrollY || window.pageYOffset;
+      const triggerY = scrollY + 140;
+      let activeId = sections.length > 0 ? sections[0].getAttribute("id") : null;
+
+      for (let i = 0; i < sections.length; i += 1) {
+        if (sections[i].offsetTop <= triggerY) {
+          activeId = sections[i].getAttribute("id");
+        } else {
+          break;
+        }
+      }
+
+      // Lakukan penulisan DOM setelah semua pembacaan selesai
+      if (navPill) {
+        navPill.classList.toggle("is-scrolled", scrollY > 24);
+      }
+
+      if (activeId) {
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute("href") === `#${activeId}`;
+          link.classList.toggle("is-active", isMatch);
+        });
+      }
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollState);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateScrollState();
   }
 
   /* ------------------------------------------------------------------------
@@ -426,7 +452,47 @@
         },
       ],
     },
+    "04": {
+      number: "04",
+      imagePath: "assets/images/cert-4.jpg",
+      category: "SERTIFIKAT PELATIHAN",
+      year: "2026",
+      title: "CCNA : Introduction to Networks",
+      role: "Cisco",
+      description:
+        "The First in a three-course series to build your networking skills and get ready for CCNA certification and associate-level jobs.",
+      highlights: [
+        "Perkenalan dalam membuat suatu network",
+        "Mempelajari dasar Routing",
+      ],
+      tags: ["April 2026", "ROUTING"],
+      links: [
+        {
+          label: "VERIFIKASI SERTIFIKAT",
+          url: "https://drive.google.com/file/d/1Y0UxNcXJskJ0Q4z_PbHOoYzGO8XksWLj/view?usp=sharing",
+        },
+      ],
+    },
   };
+
+  /* ------------------------------------------------------------------------
+     4a. Certificate Marquee Card Cloning
+     ------------------------------------------------------------------------ */
+  function initCertificateMarquee() {
+    const certGrid = document.querySelector(".cert-grid");
+    if (!certGrid) return;
+
+    const originalCards = Array.from(certGrid.querySelectorAll(".cert-card"));
+    if (originalCards.length === 0) return;
+
+    const fragment = document.createDocumentFragment();
+    originalCards.forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.classList.add("is-visible");
+      fragment.appendChild(clone);
+    });
+    certGrid.appendChild(fragment);
+  }
 
   /* ------------------------------------------------------------------------
      4b. Certificate Images Graceful Fallback
@@ -469,9 +535,7 @@
   function initProjectModal() {
     const modal = document.getElementById("project-modal");
     const closeBtn = document.getElementById("modal-close");
-    const certButtons = Array.from(
-      document.querySelectorAll(".btn-details[data-cert-id]"),
-    );
+    const certGrid = document.querySelector(".cert-grid");
     const projectCards = Array.from(
       document.querySelectorAll(".project-card[data-project-id]"),
     );
@@ -618,12 +682,14 @@
       openModalWithEffect(triggerCard);
     };
 
-    certButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
+    if (certGrid) {
+      certGrid.addEventListener("click", (event) => {
+        const btn = event.target.closest(".btn-details[data-cert-id]");
+        if (!btn || !certGrid.contains(btn)) return;
         const certId = btn.getAttribute("data-cert-id");
         openCertificateModal(certId, btn);
       });
-    });
+    }
 
     projectCards.forEach((card) => {
       card.addEventListener("click", () => {
@@ -655,56 +721,263 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Copy Email Button
+     7. Email Compose Panel & Direct AJAX Submission
      ------------------------------------------------------------------------ */
-  function initCopyEmail() {
-    const copyBtn = document.getElementById("copy-email-btn");
-    const copyText = document.getElementById("copy-email-text");
-    const emailLink = document.getElementById("contact-email-link");
-    if (!copyBtn || !copyText) return;
+  function initEmailCompose() {
+    const openBtn = document.getElementById("open-compose-btn");
+    const closeBtn = document.getElementById("close-compose-btn");
+    const panel = document.getElementById("email-compose-panel");
+    const form = document.getElementById("email-compose-form");
+    const nameInput = document.getElementById("compose-name");
+    const fromInput = document.getElementById("compose-from");
+    const subjectInput = document.getElementById("compose-subject");
+    const messageInput = document.getElementById("compose-message");
+    const sendBtn = document.getElementById("send-email-btn");
+    const sendBtnText = document.getElementById("send-email-text");
+    const statusEl = document.getElementById("compose-status");
 
-    let resetTimer = null;
+    if (!openBtn || !closeBtn || !panel || !form) return;
 
-    const setCopiedState = () => {
-      copyBtn.classList.add("is-copied");
-      copyText.textContent = "EMAIL TERSALIN";
-      window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(() => {
-        copyBtn.classList.remove("is-copied");
-        copyText.textContent = "SALIN EMAIL";
-      }, 2200);
+    const { scrollToTarget } = createSmoothScroller(104, 650);
+    let hideTimer = null;
+
+    const setStatus = (type, message, withRetry = false) => {
+      if (!statusEl) return;
+      statusEl.className = "compose-status";
+      statusEl.textContent = "";
+
+      if (!type || !message) return;
+
+      statusEl.classList.add(type === "success" ? "is-success" : "is-error");
+
+      if (type === "success") {
+        statusEl.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
+      }
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = message;
+      statusEl.appendChild(textSpan);
+
+      if (withRetry) {
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "compose-retry-btn";
+        retryBtn.textContent = "Coba lagi";
+        retryBtn.addEventListener("click", () => {
+          if (typeof form.requestSubmit === "function") {
+            form.requestSubmit();
+          } else {
+            sendBtn?.click();
+          }
+        });
+        statusEl.appendChild(retryBtn);
+      }
     };
 
-    copyBtn.addEventListener("click", async () => {
-      const hrefEmail = emailLink
-        ? emailLink.getAttribute("href").replace(/^mailto:/i, "")
-        : "";
-      const email = copyBtn.getAttribute("data-email") || hrefEmail;
-      if (!email) return;
+    const openComposePanel = () => {
+      window.clearTimeout(hideTimer);
+
+      if (panel.hidden) {
+        panel.hidden = false;
+        // Force reflow so the CSS transition plays from closed to open state
+        void panel.offsetWidth;
+      }
+
+      panel.classList.add("is-open");
+      openBtn.setAttribute("aria-expanded", "true");
+      scrollToTarget(panel);
+
+      if (nameInput) {
+        nameInput.focus({ preventScroll: true });
+      }
+    };
+
+    const closeComposePanel = () => {
+      panel.classList.remove("is-open");
+      openBtn.setAttribute("aria-expanded", "false");
+
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      window.clearTimeout(hideTimer);
+      if (prefersReducedMotion) {
+        panel.hidden = true;
+        return;
+      }
+
+      hideTimer = window.setTimeout(() => {
+        if (!panel.classList.contains("is-open")) {
+          panel.hidden = true;
+        }
+      }, 300);
+    };
+
+    openBtn.addEventListener("click", openComposePanel);
+    closeBtn.addEventListener("click", closeComposePanel);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!sendBtn || !sendBtnText) return;
+
+      setStatus(null, "");
+      sendBtn.disabled = true;
+      sendBtnText.textContent = "Mengirim pesan...";
+
+      const payload = {
+        name: nameInput ? nameInput.value.trim() : "",
+        email: fromInput ? fromInput.value.trim() : "",
+        _subject: subjectInput ? subjectInput.value.trim() : "",
+        message: messageInput ? messageInput.value.trim() : "",
+        _template: "table",
+      };
 
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(email);
-        } else {
-          const tempInput = document.createElement("textarea");
-          tempInput.value = email;
-          tempInput.setAttribute("readonly", "");
-          tempInput.style.position = "fixed";
-          tempInput.style.opacity = "0";
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand("copy");
-          document.body.removeChild(tempInput);
+        const response = await fetch(
+          "https://formsubmit.co/ajax/daffafaizsavero10@gmail.com",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(payload),
+          },
+        );
+
+        const data = await response.json().catch(() => ({}));
+
+        if (
+          !response.ok ||
+          data.success === false ||
+          data.success === "false"
+        ) {
+          throw new Error(data.message || "Gagal mengirim pesan.");
         }
-        setCopiedState();
+
+        setStatus(
+          "success",
+          "Pesan telah terkirim! Terima kasih telah menghubungi.",
+        );
+
+        if (nameInput) nameInput.value = "";
+        if (fromInput) fromInput.value = "";
+        if (subjectInput) subjectInput.value = "";
+        if (messageInput) messageInput.value = "";
       } catch {
-        copyText.textContent = "SALIN MANUAL";
+        setStatus(
+          "error",
+          "Gagal mengirim pesan. Periksa koneksi internet Anda dan silakan coba lagi.",
+          true,
+        );
+      } finally {
+        sendBtn.disabled = false;
+        sendBtnText.textContent = "Kirim Pesan";
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     8. Footer Year & Initialization
+     8. Hero Role Staggered Letter Animation
+     ------------------------------------------------------------------------ */
+  function initHeroRoleAnimation() {
+    const roleEl = document.querySelector(".hero-role");
+    if (!roleEl) return;
+
+    const originalText = roleEl.textContent.trim();
+    if (!originalText) return;
+
+    roleEl.setAttribute("aria-label", originalText);
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionQuery.matches) return;
+
+    const chars = Array.from(originalText).map((char) => {
+      const span = document.createElement("span");
+      span.className = "role-char";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = char === " " ? "\u00A0" : char;
+      return span;
+    });
+
+    roleEl.textContent = "";
+    const fragment = document.createDocumentFragment();
+    chars.forEach((span) => fragment.appendChild(span));
+    roleEl.appendChild(fragment);
+
+    const IN_STAGGER = 35;
+    const IN_DURATION = 350;
+    const HOLD_DURATION = 4000;
+    const OUT_STAGGER = 25;
+    const OUT_DURATION = 280;
+    const LOOP_PAUSE = 500;
+
+    const lastIndex = chars.length - 1;
+    const totalInTime = lastIndex * IN_STAGGER + IN_DURATION;
+    const totalOutTime = lastIndex * OUT_STAGGER + OUT_DURATION;
+
+    let holdTimer = null;
+    let resetTimer = null;
+    let loopTimer = null;
+    let rafId = null;
+
+    const clearAllTimers = () => {
+      clearTimeout(holdTimer);
+      clearTimeout(resetTimer);
+      clearTimeout(loopTimer);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const runCycle = () => {
+      if (motionQuery.matches) return;
+
+      chars.forEach((span, index) => {
+        span.classList.remove("is-exiting");
+        span.style.transitionDelay = `${index * IN_STAGGER}ms`;
+        span.classList.add("is-entering");
+      });
+
+      holdTimer = setTimeout(() => {
+        chars.forEach((span, index) => {
+          span.classList.remove("is-entering");
+          span.style.transitionDelay = `${index * OUT_STAGGER}ms`;
+          span.classList.add("is-exiting");
+        });
+
+        resetTimer = setTimeout(() => {
+          chars.forEach((span) => {
+            span.classList.remove("is-exiting");
+            span.style.transitionDelay = "";
+          });
+          void roleEl.offsetWidth;
+
+          loopTimer = setTimeout(() => {
+            rafId = requestAnimationFrame(runCycle);
+          }, LOOP_PAUSE);
+        }, totalOutTime);
+      }, totalInTime + HOLD_DURATION);
+    };
+
+    if (typeof motionQuery.addEventListener === "function") {
+      motionQuery.addEventListener("change", (event) => {
+        if (event.matches) {
+          clearAllTimers();
+        } else {
+          clearAllTimers();
+          rafId = requestAnimationFrame(runCycle);
+        }
+      });
+    }
+
+    rafId = requestAnimationFrame(runCycle);
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Footer Year & Initialization
      ------------------------------------------------------------------------ */
   function initFooterYear() {
     const yearEl = document.getElementById("current-year");
@@ -717,12 +990,14 @@
     initThemeToggle();
     initNavigation();
     initProfileFallback();
+    initCertificateMarquee();
     initCertificateFallbacks();
     initProjectModal();
-    initCopyEmail();
+    initEmailCompose();
     initFooterYear();
     initPreloader(() => {
       initBlurToSharpReveal();
+      initHeroRoleAnimation();
     });
   });
 })();
