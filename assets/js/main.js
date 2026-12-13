@@ -830,6 +830,7 @@
         email: fromInput ? fromInput.value.trim() : "",
         _subject: subjectInput ? subjectInput.value.trim() : "",
         message: messageInput ? messageInput.value.trim() : "",
+        _captcha: "false",
         _template: "table",
       };
 
@@ -846,14 +847,18 @@
           },
         );
 
-        const data = await response.json().catch(() => ({}));
+        const result = await response.json().catch(() => ({}));
 
         if (
           !response.ok ||
-          data.success === false ||
-          data.success === "false"
+          result.success === "false" ||
+          result.success === false
         ) {
-          throw new Error(data.message || "Gagal mengirim pesan.");
+          throw new Error(
+            result && result.message
+              ? result.message
+              : "Gagal mengirim pesan. Silakan coba lagi.",
+          );
         }
 
         setStatus(
@@ -865,12 +870,14 @@
         if (fromInput) fromInput.value = "";
         if (subjectInput) subjectInput.value = "";
         if (messageInput) messageInput.value = "";
-      } catch {
-        setStatus(
-          "error",
-          "Gagal mengirim pesan. Periksa koneksi internet Anda dan silakan coba lagi.",
-          true,
-        );
+      } catch (error) {
+        const errorMessage =
+          error instanceof Error &&
+          error.message &&
+          error.message !== "Failed to fetch"
+            ? error.message
+            : "Gagal mengirim pesan. Periksa koneksi internet Anda dan silakan coba lagi.";
+        setStatus("error", errorMessage, true);
       } finally {
         sendBtn.disabled = false;
         sendBtnText.textContent = "Kirim Pesan";
