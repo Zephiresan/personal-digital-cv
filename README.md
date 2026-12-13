@@ -1,42 +1,44 @@
 # Personal Digital CV — Daffa Faiz Savero
 
-Website **Personal Digital CV** statis berbasis **HTML5, CSS3, dan Modern JavaScript (Vanilla JS)** yang dikembangkan menggunakan metode **Vibe Coding** dengan bantuan **Google Antigravity**. Website ini dirancang dengan tema dominan putih minimalis (_Light Mode_ default serta dukungan _Dark Mode_), tipografi modern, animasi _blur-to-sharp_, dan _high-FPS smooth scroll_.
+Website portofolio dan Curriculum Vitae (CV) digital interaktif yang dibangun menggunakan metode **Vibe Coding (AI-Assisted Development)** untuk memenuhi tugas mata kuliah **Manajemen Jaringan Telekomunikasi** sekaligus sebagai identitas digital profesional.
 
-## Bagian & Fitur Utama
+## Live Demo & Repository
 
-- **Minimalist Preloader & Floating Pill Navbar**: Animasi _loading_ awal yang halus serta navigasi melayang dengan pengubah tema **Light / Dark Mode** dan _custom smooth scroll_ berbasis `requestAnimationFrame`.
-- **Blur-to-Sharp Scroll Reveal & Hover Lift**: Transisi elemen dari buram menjadi tajam saat di-scroll serta efek kartu terangkat saat diarahkan kursor.
-- **8 Bagian Konten Lengkap**:
-  1. **Profile**: Identitas singkat sebagai Mahasiswa S.Tr Teknik Telekomunikasi Politeknik Negeri Semarang.
-  2. **About Me**: Minat pada IoT, antarmuka web, dan Fiber Optic (FTTH), etos kerja, serta tujuan karier sebagai Network Engineer.
-  3. **Education**: Riwayat pendidikan di Politeknik Negeri Semarang dan SMA Negeri 7 Semarang.
-  4. **Skills**: Pemetaan _Technical / Hard Skills_ (Jaringan & Routing, IoT, C++ & Python, HTML & JavaScript, Microsoft Office, Adobe Photoshop) dan _Soft Skills_.
-  5. **Experience**: Pengalaman magang _Technical Support_ di Mega Artha Lintas Data Semarang dan Anggota Divisi Humas LPM Dimensi.
-  6. **Projects**: Portofolio proyek _Pembuatan Prototipe Penggunaan Listrik (IoT)_ dan _Pemindahan Server FTTH_.
-  7. **Certificates**: Sertifikat pelatihan Cisco (_Linux Unhatched_, _CCNA: Switching, Routing, and Wireless Essentials_, dan _CCNA: Enterprise Networking, Security, and Automation_) lengkap dengan tampilan pratinjau penuh dan tautan verifikasi.
-  8. **Contact**: Informasi domisili (Kota Semarang), email dengan fitur salin otomatis, serta tautan profil GitHub.
+- **Live Website (Vercel):** `https://personal-digital-cv-eight.vercel.app/`
+- **Source Code (GitHub):** https://github.com/Zephiresan/personal-digital-cv
 
-## Teknologi yang Digunakan
+## Tentang Pemilik
 
-- **HTML5** (Struktur semantik & aksesibilitas ARIA)
-- **CSS3** (CSS Variables, Grid/Flexbox responsif, transisi kubik)
-- **JavaScript ES6+** (`requestAnimationFrame` smooth scroll, `IntersectionObserver`, Clipboard API, dan dynamic modal)
-- **AI Coding Agent**: Google Antigravity
+- **Nama:** Daffa Faiz Savero
+- **Program Studi:** Teknik Telekomunikasi — Politeknik Negeri Semarang
+- **Fokus Bidang:** Jaringan Telekomunikasi (FTTH), Internet of Things (IoT), dan Pengembangan Web Front-End
+
+## Fitur Utama Website
+
+1. **Desain Responsif & Dual Theme:** Mendukung tampilan optimal di perangkat desktop maupun smartphone dengan fitur pergantian tema **Light Mode** dan **Dark Mode**.
+2. **Navigasi & Performa Halus:** Dilengkapi _smooth scroll_ teroptimasi GPU agar tetap ringan di layar dengan _refresh rate_ 60Hz, 90Hz, maupun 120Hz.
+3. **Animasi Teks Interaktif:** Efek _staggered letter fade-in_ dan _fade-out_ berulang pada judul peran (_Telecommunication Engineer_).
+4. **Konten CV Lengkap (8 Bagian):** Mencakup _Personal Profile_, _About Me_, _Education_, _Skills_ (teknis & nonteknis), _Experience_, _Projects_, _Certificates_, dan _Contact_.
+5. **Etalase Sertifikat Interaktif:** Menampilkan 4 kartu sertifikat dalam animasi _marquee_ berputar halus lengkap dengan jendela _popup_ detail dan tautan verifikasi.
+6. **Panel Kirim Pesan Email Langsung:** Fitur _compose email_ interaktif pada bagian kontak yang terintegrasi dengan **Web3Forms** sehingga pesan pengunjung langsung masuk ke email penerima tanpa memerlukan _backend_ terpisah.
+
+## Teknologi & Tools yang Digunakan
+
+- **Front-End:** HTML5, CSS3, Vanilla JavaScript
+- **AI Coding Agent:** Google Antigravity
+- **Layanan Form Email:** Web3Forms API
+- **Version Control & Hosting:** GitHub & Vercel
 
 ## Struktur Proyek
 
 ```text
 personal-digital-cv/
-├── index.html
-├── README.md
+├── index.html          # Struktur utama halaman CV (8 section & modal)
+├── README.md           # Dokumentasi proyek
 └── assets/
     ├── css/
-    │   └── styles.css
+    │   └── styles.css  # Styling responsif, tema Light/Dark, dan animasi
     ├── js/
-    │   └── main.js
-    └── images/
-        ├── profile.jpg
-        ├── cert-1.jpg
-        ├── cert-2.jpg
-        └── cert-3.jpg
+    │   └── main.js     # Logika interaktif, animasi teks, marquee, dan Web3Forms
+    └── images/         # Aset foto profil, proyek, dan sertifikat
 ```
